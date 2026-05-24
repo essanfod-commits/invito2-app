@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invito per Sabrina ❤️</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45),
+    rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CONTENITORE */
+.container{
+    width:90%;
+    max-width:700px;
+
+    background:rgba(255,255,255,0.12);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    animation:entrata 1s ease;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.4);
+}
+
+/* TITOLO */
+.titolo{
+    color:white;
+    font-size:40px;
+    margin-bottom:25px;
+
+    animation:float 3s infinite ease-in-out;
+}
+
+/* GIF */
+.gif{
+    width:220px;
+    border-radius:20px;
+    margin:20px 0;
+
+    box-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+/* BOTTONI */
+.buttons,
+.choice-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.btn{
+    border:none;
+    padding:16px 28px;
+    border-radius:50px;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+.btn:active{
+    transform:scale(0.9) rotate(-2deg);
+}
+
+/* COLORI */
+.yes{
+    background:#4CAF50;
+    color:white;
+}
+
+.no{
+    background:#ff4d4d;
+    color:white;
+}
+
+.scelta{
+    background:#ff69b4;
+    color:white;
+}
+
+/* TESTI */
+h2{
+    color:white;
+    margin-top:20px;
+    font-size:30px;
+}
+
+.screen{
+    color:white;
+    margin-top:20px;
+    font-size:24px;
+    line-height:1.5;
+}
+
+/* PAGINE */
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+/* INDIETRO */
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.2);
+    color:white;
+
+    cursor:pointer;
+
+    backdrop-filter:blur(10px);
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:scale(1.1);
+    background:rgba(255,255,255,0.35);
+}
+
+/* ANIMAZIONI */
+@keyframes entrata{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="back-btn" onclick="indietro()">⬅ Indietro</button>
+
+<div class="container">
+
+    <div id="pagina1" class="page active">
+
+        <h1 class="titolo">
+            Sabrina ❤️<br>
+            Vuoi uscire con Alessandro domani?
+        </h1>
+
+        <img class="gif"
+        src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+        <div class="buttons">
+
+            <button class="btn yes" onclick="vaiScelte(); vibra([100,50,100])">
+                SI 😍
+            </button>
+
+            <button class="btn no" onclick="vaiNo(); vibra(600)">
+                NO 😢
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="pagina2" class="page">
+
+        <h2>Scegli cosa fare insieme ✨</h2>
+
+        <img class="gif"
+        src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+        <div class="choice-buttons">
+
+            <button class="btn scelta" onclick="finale('🎬 Cinema'); vibra([80,40,80])">
+                🎬 Cinema
+            </button>
+
+            <button class="btn scelta" onclick="finale('🍕 Cena fuori'); vibra([80,40,80])">
+                🍕 Cena fuori
+            </button>
+
+            <button class="btn scelta" onclick="finale('❓ Sorpresa'); vibra([80,40,80])">
+                ❓
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="paginaNo" class="page">
+
+        <h2>Oh noooo 😭</h2>
+
+        <img class="gif"
+        src="https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif">
+
+    </div>
+
+    <div id="paginaFinale" class="page">
+
+        <h2 id="testoFinale"></h2>
+
+        <img class="gif"
+        src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+        <p class="screen">
+            Fai uno screen 📸<br><br>
+            e invialo ad<br>
+            <strong>ALESSANDRO ❤️</strong>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// VIBRAZIONE
+function vibra(pattern){
+    if("vibrate" in navigator){
+        navigator.vibrate(pattern);
+    }
+}
+
+// PAGINE
+const pagina1 = document.getElementById("pagina1");
+const pagina2 = document.getElementById("pagina2");
+const paginaNo = document.getElementById("paginaNo");
+const paginaFinale = document.getElementById("paginaFinale");
+
+const testoFinale = document.getElementById("testoFinale");
+
+let paginaCorrente = 1;
+
+function nascondiTutto(){
+    pagina1.classList.remove("active");
+    pagina2.classList.remove("active");
+    paginaNo.classList.remove("active");
+    paginaFinale.classList.remove("active");
+}
+
+function vaiScelte(){
+    vibra([100,50,100]);
+    nascondiTutto();
+    pagina2.classList.add("active");
+    paginaCorrente = 2;
+}
+
+function vaiNo(){
+    vibra(600);
+    nascondiTutto();
+    paginaNo.classList.add("active");
+    paginaCorrente = 3;
+}
+
+function finale(scelta){
+    vibra([80,40,80,40,200]);
+    nascondiTutto();
+    paginaFinale.classList.add("active");
+
+    testoFinale.innerHTML =
+    `Perfetto 😍<br><br>
+    hai scelto:<br><br>
+    <strong>${scelta}</strong>`;
+
+    paginaCorrente = 4;
+}
+
+function indietro(){
+    vibra(50);
+
+    nascondiTutto();
+
+    if(paginaCorrente === 2){
+        pagina1.classList.add("active");
+        paginaCorrente = 1;
+    }
+    else if(paginaCorrente === 3){
+        pagina1.classList.add("active");
+        paginaCorrente = 1;
+    }
+    else if(paginaCorrente === 4){
+        pagina2.classList.add("active");
+        paginaCorrente = 2;
+    }
+}
+
+</script>
+
+</body>
+</html>
